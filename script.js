@@ -1,8 +1,7 @@
-// RAJASHEELA FOUNDATION (Reg No 552/26) - Interactive Scripts (script.js)
+// RAJASHEELA FOUNDATION (Reg No 552/26) - Interactive Scripts + Razorpay Gateway
 
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxby15IsLw-OKbHcDmwQv4QsOB7y7b9T3THirGxjBayiyfKd_jZW5D_fHkxYbJ2n3O/exec';
 
-// Helper: Convert File object to Base64 string (without data:... prefix)
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     if (!file) {
@@ -56,7 +55,6 @@ function downloadApplicationPDF(refId, details) {
   const doc = new jsPDFClass();
   let y = 20;
 
-  // Header
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
   doc.text("RAJASHEELA FOUNDATION", 105, y, { align: "center" });
@@ -68,7 +66,6 @@ function downloadApplicationPDF(refId, details) {
   doc.line(15, y, 195, y);
   y += 10;
 
-  // Application ID & Date
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.text(`Application ID: ${refId}`, 15, y);
@@ -78,7 +75,6 @@ function downloadApplicationPDF(refId, details) {
 
   const getVal = (key) => (typeof details.get === 'function' ? details.get(key) : details[key]);
 
-  // Submitted Fields
   const fields = [
     ["Full Name", getVal("fullName")],
     ["Father's Name", getVal("fatherName")],
@@ -108,7 +104,6 @@ function downloadApplicationPDF(refId, details) {
     }
   });
 
-  // Payment & Contact Footer Box
   y += 6;
   doc.line(15, y, 195, y);
   y += 8;
@@ -126,7 +121,6 @@ function downloadApplicationPDF(refId, details) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Navigation Toggle
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
 
@@ -144,7 +138,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. One-Time Scroll Reveal Animation (.reveal -> .visible, permanently stays sharp)
   const revealElements = document.querySelectorAll('.reveal');
   let revealedOnce = false;
 
@@ -166,73 +159,21 @@ document.addEventListener('DOMContentLoaded', () => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
             observer.unobserve(entry.target);
-            // Clear filter property after transition completes so scrolling never re-blurs
             setTimeout(() => {
               entry.target.style.filter = 'none';
             }, 700);
           }
         });
       },
-      {
-        root: null,
-        rootMargin: '0px 0px -10px 0px',
-        threshold: 0.01
-      }
+      { root: null, rootMargin: '0px 0px -10px 0px', threshold: 0.01 }
     );
 
     revealElements.forEach((el) => revealObserver.observe(el));
-    // Permanently unlock all sections after initial reveal window so scroll never triggers blur again
     setTimeout(unlockAllSections, 1400);
   } else {
     unlockAllSections();
   }
 
-  // 3. NPCI-Safe UPI Intent Deep-Linking
-  const UPI_ID = 'gthilaknadh077-7@okicici';
-  const PAYEE_NAME = 'RAJASHEELA FOUNDATION';
-  const isAndroid = /Android/i.test(navigator.userAgent);
-
-  const baseParams = `pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&cu=INR`;
-  const standardUpiUrl = `upi://pay?${baseParams}`;
-
-  const upiHelper = document.getElementById('upiHelper');
-  document.querySelectorAll('.upi-pay-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const app = btn.getAttribute('data-app');
-      let targetUrl = standardUpiUrl;
-
-      if (isAndroid && app === 'phonepe') {
-        targetUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=com.phonepe.app;end`;
-      } else if (isAndroid && app === 'gpay') {
-        targetUrl = `intent://pay?${baseParams}#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end`;
-      }
-
-      if (upiHelper) {
-        upiHelper.innerHTML = `Opening UPI app... Please enter <strong>₹2,999</strong> to <strong>${UPI_ID}</strong>, then enter your 12-digit UTR below.`;
-      }
-
-      window.location.href = targetUrl;
-    });
-  });
-
-  // Copy UPI ID button
-  const copyUpiBtn = document.getElementById('copyUpiBtn');
-  if (copyUpiBtn) {
-    copyUpiBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(UPI_ID);
-        copyUpiBtn.textContent = 'Copied!';
-        setTimeout(() => { copyUpiBtn.textContent = 'Copy UPI ID'; }, 2000);
-      } catch (err) {
-        if (upiHelper) {
-          upiHelper.innerHTML = `UPI ID: <strong>${UPI_ID}</strong> (long-press to copy)`;
-        }
-      }
-    });
-  }
-
-  // 4. Candidate Registration Form -> Google Sheets + Drive PDF Upload
   const candidateForm = document.getElementById('candidateForm');
   const formMessage = document.getElementById('formMessage');
   const submitBtn = document.getElementById('submitBtn');
@@ -313,13 +254,10 @@ document.addEventListener('DOMContentLoaded', () => {
         await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-          },
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
           body: payload.toString()
         });
 
-        // Pre-fill Application ID & Phone in the Payment Confirmation form
         const confirmAppId = document.getElementById('confirmAppId');
         const confirmPhone = document.getElementById('confirmPhone');
         if (confirmAppId) confirmAppId.value = refId;
@@ -328,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lastSubmittedApplication = { refId, details: submittedSnapshot };
 
         if (formMessage) {
-          formMessage.innerHTML = `<strong>Submitted Successfully!</strong> Your Application ID is <strong>${refId}</strong><br><br>Contact for Complete Your Payment of ₹2999<br><br>Phone. 9959711525,9010661852<br>Gmail . rajasheelafoundation@gmail.com`;
+          formMessage.innerHTML = `<strong>Submitted Successfully!</strong> Your Application ID is <strong>${refId}</strong>. Complete your ₹2,999 payment below.`;
           formMessage.style.color = '#15803d';
         }
 
@@ -338,9 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
           downloadReceiptBtn.onclick = () => downloadApplicationPDF(refId, submittedSnapshot);
         }
 
-        // Trigger immediate PDF download with all submitted registration details
         downloadApplicationPDF(refId, submittedSnapshot);
-
         candidateForm.reset();
         document.getElementById('payment')?.scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
@@ -364,73 +300,87 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Payment Confirmation Form -> Updates Candidate Row with UTR & Screenshot Link
-  const paymentConfirmForm = document.getElementById('paymentConfirmForm');
+  const paymentForm = document.getElementById('paymentForm');
+  const payGatewayBtn = document.getElementById('payGatewayBtn');
   const confirmMessage = document.getElementById('confirmMessage');
-  const confirmBtn = document.getElementById('confirmBtn');
 
-  if (paymentConfirmForm) {
-    paymentConfirmForm.addEventListener('submit', async (e) => {
+  if (paymentForm) {
+    paymentForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      const screenshotFile = paymentConfirmForm.querySelector('input[name="paymentScreenshot"]')?.files[0];
-      if (screenshotFile && screenshotFile.size > 4.5 * 1024 * 1024) {
-        if (confirmMessage) {
-          confirmMessage.innerHTML = '<strong>File Too Large:</strong> Payment screenshot must be under 4 MB.';
-          confirmMessage.style.color = '#b91c1c';
-        }
-        return;
-      }
+      const appId = String(document.getElementById('confirmAppId')?.value || '').trim().toUpperCase();
+      const phone = String(document.getElementById('confirmPhone')?.value || '').trim();
 
-      const data = new FormData(paymentConfirmForm);
-      const appId = String(data.get('applicationId') || '').trim().toUpperCase();
-      const phone = String(data.get('phone') || '').trim();
-      const utrNumber = String(data.get('utrNumber') || '').trim();
-
-      if (confirmBtn) {
-        confirmBtn.disabled = true;
-        confirmBtn.innerHTML = 'Confirming Payment...';
+      if (payGatewayBtn) {
+        payGatewayBtn.disabled = true;
+        payGatewayBtn.textContent = 'Opening Payment Gateway...';
       }
       if (confirmMessage) {
-        confirmMessage.textContent = 'Recording your UTR & payment screenshot in Google Sheets...';
+        confirmMessage.textContent = 'Connecting to secure payment gateway, please wait...';
         confirmMessage.style.color = '#0B1F3A';
       }
 
       try {
-        const screenshotData = await fileToBase64(screenshotFile);
+        const orderUrl = `${GOOGLE_SCRIPT_URL}?action=createOrder&applicationId=${encodeURIComponent(appId)}`;
+        const res = await fetch(orderUrl);
+        const orderData = await res.json();
 
-        const payload = new URLSearchParams();
-        payload.append('action', 'confirmPayment');
-        payload.append('applicationId', appId);
-        payload.append('phone', phone);
-        payload.append('utrNumber', utrNumber);
-        payload.append('screenshotName', screenshotFile ? screenshotFile.name : '');
-        payload.append('screenshotType', screenshotFile ? screenshotFile.type : 'image/png');
-        payload.append('screenshotData', screenshotData);
-
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
-          },
-          body: payload.toString()
-        });
-
-        if (confirmMessage) {
-          confirmMessage.innerHTML = `<strong>Payment Confirmation Submitted!</strong> UTR <strong>${utrNumber}</strong> has been recorded for Application ID <strong>${appId}</strong>.`;
-          confirmMessage.style.color = '#15803d';
+        if (!orderData.orderId) {
+          throw new Error(orderData.error?.description || 'Could not create Razorpay order');
         }
-        paymentConfirmForm.reset();
+
+        const options = {
+          key: orderData.keyId,
+          amount: orderData.amount,
+          currency: 'INR',
+          name: 'RAJASHEELA FOUNDATION',
+          description: 'Registration Fee (' + appId + ')',
+          order_id: orderData.orderId,
+          prefill: {
+            name: lastSubmittedApplication?.details?.fullName || '',
+            email: lastSubmittedApplication?.details?.email || '',
+            contact: phone
+          },
+          theme: { color: '#0B1F3A' },
+          handler: async function (response) {
+            if (confirmMessage) {
+              confirmMessage.textContent = 'Confirming your payment in our records...';
+              confirmMessage.style.color = '#0B1F3A';
+            }
+            const verifyBody = new URLSearchParams({
+              action: 'verifyPayment',
+              applicationId: appId,
+              phone: phone,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature
+            });
+            await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: verifyBody });
+
+            if (confirmMessage) {
+              confirmMessage.innerHTML = `<strong>Payment Completed!</strong> ₹2,999 received for Application ID <strong>${appId}</strong> (Payment ID: <strong>${response.razorpay_payment_id}</strong>).`;
+              confirmMessage.style.color = '#15803d';
+            }
+          }
+        };
+
+        const rzp = new window.Razorpay(options);
+        rzp.on('payment.failed', function (resp) {
+          if (confirmMessage) {
+            confirmMessage.innerHTML = `<strong>Payment Failed:</strong> ${resp.error?.description || 'Please try again.'}`;
+            confirmMessage.style.color = '#b91c1c';
+          }
+        });
+        rzp.open();
       } catch (err) {
         if (confirmMessage) {
-          confirmMessage.innerHTML = '<strong>Error:</strong> Unable to submit payment confirmation. Please try again.';
+          confirmMessage.innerHTML = `<strong>Error:</strong> ${err.message || 'Unable to open payment gateway.'}`;
           confirmMessage.style.color = '#b91c1c';
         }
       } finally {
-        if (confirmBtn) {
-          confirmBtn.disabled = false;
-          confirmBtn.innerHTML = 'Confirm ₹2,999 Payment <span>✓</span>';
+        if (payGatewayBtn) {
+          payGatewayBtn.disabled = false;
+          payGatewayBtn.innerHTML = 'Submit &amp; Pay ₹2,999 <span>→</span>';
         }
       }
     });
