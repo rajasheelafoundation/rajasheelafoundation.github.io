@@ -1,6 +1,6 @@
 // RAJASHEELA FOUNDATION (Reg No 552/26) - Interactive Scripts + Razorpay Gateway
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxby15IsLw-OKbHcDmwQv4QsOB7y7b9T3THirGxjBayiyfKd_jZW5D_fHkxYbJ2n3O/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/PASTE_YOUR_NEW_EXEC_URL_HERE/exec';
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
