@@ -25,7 +25,7 @@
     <div class="hero-bottom"><span>AWARDS 2027</span><span>LAST DATE: 30 DECEMBER 2026</span></div>
   </section>
 
-  <section class="about-tile reveal" id="about"><div><h2>About Us</h2><p>RAJASHEELA FOUNDATION is voluntary organisation Society  committed to recognizing and honouring talented individuals and organizations whose dedication, achievements and service create a positive impact on society. Through the Foundation Awards, we aim to celebrate meaningful contributions across a wide range of fields and encourage others to serve with commitment and excellence.</p></div></section>
+  <section class="about-tile reveal" id="about"><div><h2>About Us</h2><p>RAJASHEELA FOUNDATION is voluntary organisation Society committed to recognizing and honouring talented individuals and organizations whose dedication, achievements and service create a positive impact on society. Through the Foundation Awards, we aim to celebrate meaningful contributions across a wide range of fields and encourage others to serve with commitment and excellence.</p></div></section>
 
   <section class="section reveal" id="notification">
     <div class="section-heading"><span class="eyebrow blue">WHO ARE ELIGIBLE FOR</span><h2>National Rajasheela Seva Ratna Awards 2027</h2><p class="intro">The Rajasheela Foundation invites applications for its prestigious National Rajasheela Seva Ratna Awards to recognize and honour talented individuals who have rendered outstanding services in various fields, including.</p></div>
@@ -71,8 +71,31 @@
     </form>
   </section>
 
-  <section class="issued reveal"><div class="issued-line"></div><div><span class="eyebrow">ISSUED BY</span><h2>RAJASHEELA FOUNDATION</h2><p>Executive Director: <strong>G. V. THILAKNADH</strong></p><small>Reg No 552/26</small></div><img src="logo.png" alt="Foundation logo"></section>
+  <section class="section reveal" id="payment">
+    <div class="section-heading">
+      <span class="eyebrow blue">ONE-TIME FEE • ₹2,999</span>
+      <h2>Registration Fee</h2>
+      <p class="intro">Enter your Application ID (RF2027-XXXXXX) and registered mobile number below to complete your ₹2,999 registration fee payment via UPI, Cards, or Netbanking.</p>
+    </div>
 
+    <form id="paymentForm">
+      <div class="form-grid">
+        <label>Application ID <span>*</span>
+          <input id="confirmAppId" name="applicationId" type="text" placeholder="e.g. RF2027-123456" required>
+        </label>
+        <label>Mobile Number <span>*</span>
+          <input id="confirmPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+        </label>
+      </div>
+
+      <button class="primary-btn submit-btn" id="payGatewayBtn" type="submit" style="margin-top:20px;">
+        Submit &amp; Pay ₹2,999 <span>→</span>
+      </button>
+      <p class="form-note" id="confirmMessage" role="status">Your existing application in our records will be updated automatically upon payment.</p>
+    </form>
+  </section>
+
+  <section class="issued reveal"><div class="issued-line"></div><div><span class="eyebrow">ISSUED BY</span><h2>RAJASHEELA FOUNDATION</h2><p>Executive Director: <strong>G. V. THILAKNADH</strong></p><small>Reg No 552/26</small></div><img src="logo.png" alt="Foundation logo"></section>
 </main>
 <footer><div class="footer-brand"><img src="logo.png" alt=""><strong>RAJASHEELA FOUNDATION</strong></div><span>Reg No 552/26</span><span>© 2026 RAJASHEELA FOUNDATION. All rights reserved.</span><div class="footer-contact"><strong>Contact Us</strong> · <a href="tel:9959711525">9959711525</a> · <a href="tel:9010661852">9010661852</a> · <a href="mailto:Rajasheelafoundation@gmail.com">Rajasheelafoundation@gmail.com</a></div></footer>
 
@@ -85,6 +108,7 @@
     <p id="submissionModalText">Please wait while we save your details. Do not close or refresh this window.</p>
   </div>
 </div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="script.js"></script>
 </body></html>
