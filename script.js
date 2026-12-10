@@ -1,6 +1,6 @@
 // RAJASHEELA FOUNDATION (Reg No 552/26) - Interactive Scripts (script.js)
 
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxby15IsLw-OKbHcDmwQv4QsOB7y7b9T3THirGxjBayiyfKd_jZW5D_fHkxYbJ2n3O/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzieK9j4I8NPAKGIzOFl7rTd02w7LrT3pQa42JcoJQAzJXDRTx4SsqyMbPNvFG9cTQJ/exec';
 
 // Helper: Convert File object to Base64 string (without data:... prefix)
 function fileToBase64(file) {
